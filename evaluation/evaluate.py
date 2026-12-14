@@ -1,8 +1,11 @@
 import json, os, re, sys
 from collections import defaultdict
 
-LABELS = sys.argv[1] if len(sys.argv) > 1 else "labels.json"
-OUT = sys.argv[2] if len(sys.argv) > 2 else "output"
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LABELS = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "evaluation/data/labels.json")
+OUT = sys.argv[2] if len(sys.argv) > 2 else str(ROOT / "evaluation/outputs/output")
 FIELDS = ["invoice_number", "invoice_date", "supplier_name", "customer_name", "carrier_name",
           "subtotal", "tax", "shipping", "discount", "total", "currency"]
 NUMERIC = {"subtotal", "tax", "shipping", "discount", "total"}

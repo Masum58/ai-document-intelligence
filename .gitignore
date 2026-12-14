@@ -1,10 +1,30 @@
+# Secrets & environment
 .env
+.env.*
+!.env.example
+
+# Python / Virtualenvs
 venv/
+.venv/
 __pycache__/
-*.pyc
-.DS_Store
-samples/
-scans/
-output*/
-dataset*/files/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Node / Next.js
 node_modules/
+frontend/.next/
+frontend/out/
+
+# Local uploads & generated/binary test datasets
+uploads/
+evaluation/data/samples/
+evaluation/data/scans/
+evaluation/outputs/
+evaluation/data/dataset*/files/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+*.log

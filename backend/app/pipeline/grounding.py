@@ -41,10 +41,13 @@ def _desc_found(desc, tokens, fuzzy):
 
 
 def find_ungrounded_strings(inv, text, fuzzy=False):
-    """String fields whose value cannot be found in the source text."""
+    """Return string fields whose value cannot be found in the source text."""
     ntext = _norm(text)
-    return [{"field": f, "value": inv[f]} for f in STR_FIELDS
-            if inv.get(f) and not _found(inv[f], ntext, fuzzy)]
+    return [
+        {"field": f, "value": inv[f]}
+        for f in STR_FIELDS
+        if inv.get(f) and not _found(inv[f], ntext, fuzzy)
+    ]
 
 
 def null_ungrounded(inv, text, fuzzy=False):

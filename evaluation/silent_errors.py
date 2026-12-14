@@ -1,7 +1,10 @@
 import json, os, re, sys
 
-labels = json.load(open(sys.argv[1]))
-OUT = sys.argv[2]
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+labels = json.load(open(sys.argv[1] if len(sys.argv) > 1 else ROOT / "evaluation/data/dataset2/labels.json"))
+OUT = sys.argv[2] if len(sys.argv) > 2 else str(ROOT / "evaluation/outputs/output_final")
 FIELDS = ["invoice_number", "invoice_date", "supplier_name", "customer_name", "carrier_name",
           "subtotal", "tax", "shipping", "discount", "total", "currency"]
 NUM = {"subtotal", "tax", "shipping", "discount", "total"}
