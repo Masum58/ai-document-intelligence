@@ -1,0 +1,35 @@
+
+Labeled documents: 48  |  processed: 48  |  failed: 0
+Document success rate: 100.0%   failure rate: 0.0%
+
+field            accuracy  halluc  missed
+invoice_number      97.9%       0       0
+invoice_date       100.0%       0       0
+supplier_name      100.0%       0       0
+customer_name      100.0%       0       0
+carrier_name       100.0%       0       0
+subtotal           100.0%       0       0
+tax                100.0%       0       0
+shipping           100.0%       0       0
+discount           100.0%       0       0
+total              100.0%       0       0
+currency           100.0%       0       0
+
+Overall field accuracy: 527/528 = 99.8%
+Line items fully correct: 48/48
+
+Accuracy by format:
+  csv            100.0%   (55/55 fields, avg 1.6s/doc)
+  digital_pdf    100.0%   (220/220 fields, avg 53.2s/doc)
+  image_jpg       97.0%   (32/33 fields, avg 2.7s/doc)
+  image_png      100.0%   (33/33 fields, avg 4.8s/doc)
+  image_tiff     100.0%   (22/22 fields, avg 4.9s/doc)
+  scanned_pdf    100.0%   (88/88 fields, avg 9.0s/doc)
+  xlsx           100.0%   (77/77 fields, avg 1.3s/doc)
+
+Manual-review flagging: TP=22 FP=4 FN=0 TN=22  precision=0.85 recall=1.00
+
+Time/doc: avg 24.67s  median 2.20s  p95 12.62s  max 1028.10s
+
+Mistakes:
+inv_020_image_jpg.jpg | invoice_number: predicted='S1535673' truth='SI535673'

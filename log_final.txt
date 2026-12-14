@@ -1,0 +1,76 @@
+inv_001_xlsx.xlsx          ok            1.77s  methods=['spreadsheet']  ocr_conf=None
+inv_002_image_jpg.jpg      needs_review  3.56s  methods=['ocr']  ocr_conf=92.1
+      - total mismatch: subtotal 2651.68 + tax 397.75 + shipping 0 - discount 0 = 3049.43, but total = 3107.41
+inv_003_digital_pdf.pdf    ok            2.16s  methods=['text']  ocr_conf=None
+inv_004_digital_pdf.pdf    needs_review  2.73s  methods=['text']  ocr_conf=None
+      - missing field: total
+inv_005_digital_pdf.pdf    ok            2.93s  methods=['text']  ocr_conf=None
+inv_006_csv.csv            ok            1.26s  methods=['spreadsheet']  ocr_conf=None
+inv_007_digital_pdf.pdf    ok            2.48s  methods=['text']  ocr_conf=None
+inv_008_digital_pdf.pdf    ok            3.33s  methods=['text']  ocr_conf=None
+inv_009_image_jpg.jpg      ok            2.91s  methods=['ocr']  ocr_conf=90.6
+inv_010_xlsx.xlsx          ok            1.24s  methods=['spreadsheet']  ocr_conf=None
+inv_011_xlsx.xlsx          ok            1.63s  methods=['spreadsheet']  ocr_conf=None
+inv_012_xlsx.xlsx          needs_review  1.08s  methods=['spreadsheet']  ocr_conf=None
+      - missing field: invoice_number
+inv_013_image_png.png      needs_review  4.31s  methods=['ocr']  ocr_conf=73.3
+      - subtotal 1914.62 not found in document text
+inv_014_digital_pdf.pdf    needs_review  2.37s  methods=['text']  ocr_conf=None
+      - missing field: invoice_number
+inv_015_digital_pdf.pdf    needs_review  2.31s  methods=['text']  ocr_conf=None
+      - missing field: invoice_number
+inv_016_scanned_pdf.pdf    needs_review  11.81s  methods=['ocr']  ocr_conf=94.8
+      - total mismatch: subtotal 4555.4 + tax 0 + shipping 0 - discount 0 = 4555.4, but total = 4564.07
+inv_017_digital_pdf.pdf    ok            3.86s  methods=['text']  ocr_conf=None
+inv_018_digital_pdf.pdf    ok            2.94s  methods=['text']  ocr_conf=None
+inv_019_csv.csv            needs_review  0.81s  methods=['spreadsheet']  ocr_conf=None
+      - total mismatch: subtotal 360.69 + tax 0 + shipping 0 - discount 0 = 360.69, but total = 320.04
+inv_020_scanned_pdf.pdf    needs_review  4.9s  methods=['ocr']  ocr_conf=54.7
+      - missing field: total
+      - subtotal 111.05 not found in document text
+      - line 1 amount 111.05 not found in document text
+      - customer_name 'Kevin OBrien' could not be verified in OCR text (read from image) - check against the original
+      - low OCR confidence (54.7)
+inv_021_scanned_pdf.pdf    needs_review  7.49s  methods=['ocr']  ocr_conf=94.2
+      - missing field: total
+inv_022_csv.csv            needs_review  0.91s  methods=['spreadsheet']  ocr_conf=None
+      - missing field: total
+inv_023_image_png.png      needs_review  5.43s  methods=['ocr']  ocr_conf=88.3
+      - missing field: customer_name
+inv_024_xlsx.xlsx          ok            1.36s  methods=['spreadsheet']  ocr_conf=None
+inv_025_digital_pdf.pdf    ok            1.81s  methods=['text']  ocr_conf=None
+inv_026_digital_pdf.pdf    ok            2.97s  methods=['text']  ocr_conf=None
+inv_027_image_tiff.tiff    needs_review  4.96s  methods=['ocr']  ocr_conf=92.1
+      - missing field: customer_name
+inv_028_digital_pdf.pdf    ok            2.97s  methods=['text']  ocr_conf=None
+inv_029_image_png.png      needs_review  6.17s  methods=['ocr']  ocr_conf=93.9
+      - missing field: customer_name
+      - invoice_number 'SI238010' could not be verified in OCR text (read from image) - check against the original
+inv_030_digital_pdf.pdf    ok            2.04s  methods=['text']  ocr_conf=None
+inv_031_csv.csv            ok            1.3s  methods=['spreadsheet']  ocr_conf=None
+inv_032_scanned_pdf.pdf    ok            6.88s  methods=['ocr']  ocr_conf=95.1
+inv_033_scanned_pdf.pdf    needs_review  5.76s  methods=['ocr']  ocr_conf=95.3
+      - total mismatch: subtotal 439.64 + tax 35.17 + shipping 0 - discount 21.98 = 452.83, but total = 435.1
+inv_034_digital_pdf.pdf    needs_review  2.21s  methods=['text']  ocr_conf=None
+      - total mismatch: subtotal 1696.73 + tax 84.84 + shipping 0 - discount 0 = 1781.57, but total = 1710.59
+inv_035_digital_pdf.pdf    needs_review  2.27s  methods=['text']  ocr_conf=None
+      - total mismatch: subtotal 1632.28 + tax 0 + shipping 0 - discount 0 = 1632.28, but total = 1594.58
+inv_036_digital_pdf.pdf    needs_review  3.28s  methods=['text']  ocr_conf=None
+      - missing field: invoice_number
+inv_037_image_jpg.jpg      ok            8.06s  methods=['ocr']  ocr_conf=88.5
+inv_038_csv.csv            ok            1.33s  methods=['spreadsheet']  ocr_conf=None
+inv_039_xlsx.xlsx          ok            0.99s  methods=['spreadsheet']  ocr_conf=None
+  attempt 1 failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes 
+inv_040_scanned_pdf.pdf    ok            8.34s  methods=['ocr']  ocr_conf=90.5
+inv_041_digital_pdf.pdf    ok            4.04s  methods=['text']  ocr_conf=None
+inv_042_image_tiff.tiff    ok            5.26s  methods=['ocr']  ocr_conf=93.7
+inv_043_digital_pdf.pdf    ok            2.7s  methods=['text']  ocr_conf=None
+inv_044_digital_pdf.pdf    ok            3.16s  methods=['text']  ocr_conf=None
+inv_045_xlsx.xlsx          ok            0.86s  methods=['spreadsheet']  ocr_conf=None
+inv_046_scanned_pdf.pdf    needs_review  7.69s  methods=['ocr']  ocr_conf=91.5
+      - missing field: total
+inv_047_digital_pdf.pdf    ok            2.28s  methods=['text']  ocr_conf=None
+inv_048_scanned_pdf.pdf    needs_review  5.91s  methods=['ocr']  ocr_conf=93.1
+      - total mismatch: subtotal 1022.2 + tax 0 + shipping 17.71 - discount 51.11 = 988.80, but total = 1067.03
+
+Summary: {'ok': 28, 'needs_review': 20, 'failed': 0}

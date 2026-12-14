@@ -1,0 +1,35 @@
+
+Labeled documents: 48  |  processed: 48  |  failed: 0
+Document success rate: 100.0%   failure rate: 0.0%
+
+field            accuracy  halluc  missed
+invoice_number     100.0%       0       0
+invoice_date       100.0%       0       0
+supplier_name       97.9%       0       0
+customer_name      100.0%       0       0
+carrier_name       100.0%       0       0
+subtotal           100.0%       0       0
+tax                100.0%       0       0
+shipping           100.0%       0       0
+discount           100.0%       0       0
+total              100.0%       0       0
+currency           100.0%       0       0
+
+Overall field accuracy: 527/528 = 99.8%
+Line items fully correct: 48/48
+
+Accuracy by format:
+  csv            100.0%   (55/55 fields, avg 1.1s/doc)
+  digital_pdf    100.0%   (220/220 fields, avg 2.7s/doc)
+  image_jpg       97.0%   (32/33 fields, avg 4.8s/doc)
+  image_png      100.0%   (33/33 fields, avg 5.3s/doc)
+  image_tiff     100.0%   (22/22 fields, avg 5.1s/doc)
+  scanned_pdf    100.0%   (88/88 fields, avg 7.3s/doc)
+  xlsx           100.0%   (77/77 fields, avg 1.3s/doc)
+
+Manual-review flagging: TP=19 FP=1 FN=0 TN=28  precision=0.95 recall=1.00
+
+Time/doc: avg 3.52s  median 2.93s  p95 8.06s  max 11.81s
+
+Mistakes:
+inv_037_image_jpg.jpg | supplier_name: predicted='Greentield Foods Co' truth='Greenfield Foods Co'

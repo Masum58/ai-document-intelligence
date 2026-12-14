@@ -1,0 +1,114 @@
+{
+  "inv1.pdf": {
+    "invoice_number": "84920",
+    "invoice_date": "2023-10-01",
+    "supplier_name": "ABC Trading",
+    "customer_name": "Eleanor Vance",
+    "carrier_name": "SwiftLogistics",
+    "subtotal": 115.5,
+    "tax": 9.24,
+    "shipping": 10.0,
+    "total": 134.74,
+    "currency": "USD",
+    "line_item_amounts": [
+      90.0,
+      25.5
+    ]
+  },
+  "inv2.pdf": {
+    "invoice_number": null,
+    "invoice_date": "2023-10-12",
+    "supplier_name": "ACME Company",
+    "customer_name": null,
+    "carrier_name": "FedEx Freight",
+    "subtotal": 345.48,
+    "tax": null,
+    "shipping": null,
+    "total": null,
+    "currency": null,
+    "line_item_amounts": [
+      299.98,
+      45.5
+    ]
+  },
+  "inv3.pdf": {
+    "invoice_number": null,
+    "invoice_date": "2023-10-12",
+    "supplier_name": null,
+    "customer_name": "FedEx Freight",
+    "carrier_name": null,
+    "subtotal": 345.48,
+    "tax": 27.64,
+    "shipping": 15.0,
+    "total": 388.12,
+    "currency": null,
+    "line_item_amounts": [
+      299.98,
+      45.5
+    ]
+  },
+  "inv1_scan.pdf": {
+    "invoice_number": "84920",
+    "invoice_date": "2023-10-01",
+    "supplier_name": "ABC Trading",
+    "customer_name": "Eleanor Vance",
+    "carrier_name": "SwiftLogistics",
+    "subtotal": 115.5,
+    "tax": 9.24,
+    "shipping": 10.0,
+    "total": 134.74,
+    "currency": "USD",
+    "line_item_amounts": [
+      90.0,
+      25.5
+    ]
+  },
+  "inv1_scan.png": {
+    "invoice_number": "84920",
+    "invoice_date": "2023-10-01",
+    "supplier_name": "ABC Trading",
+    "customer_name": "Eleanor Vance",
+    "carrier_name": "SwiftLogistics",
+    "subtotal": 115.5,
+    "tax": 9.24,
+    "shipping": 10.0,
+    "total": 134.74,
+    "currency": "USD",
+    "line_item_amounts": [
+      90.0,
+      25.5
+    ]
+  },
+  "inv1_sheet.xlsx": {
+    "invoice_number": "84920",
+    "invoice_date": "2023-10-01",
+    "supplier_name": "ABC Trading",
+    "customer_name": "Eleanor Vance",
+    "carrier_name": "SwiftLogistics",
+    "subtotal": 115.5,
+    "tax": 9.24,
+    "shipping": 10.0,
+    "total": 134.74,
+    "currency": "USD",
+    "line_item_amounts": [
+      90.0,
+      25.5
+    ]
+  },
+  "inv1_sheet.csv": {
+    "invoice_number": "84920",
+    "invoice_date": "2023-10-01",
+    "supplier_name": "ABC Trading",
+    "customer_name": "Eleanor Vance",
+    "carrier_name": "SwiftLogistics",
+    "subtotal": 115.5,
+    "tax": 9.24,
+    "shipping": 10.0,
+    "total": 134.74,
+    "currency": "USD",
+    "line_item_amounts": [
+      90.0,
+      25.5
+    ]
+  }
+}

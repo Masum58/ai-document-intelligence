@@ -1,0 +1,40 @@
+
+Labeled documents: 48  |  processed: 48  |  failed: 0
+Document success rate: 100.0%   failure rate: 0.0%
+
+field            accuracy  halluc  missed
+invoice_number      93.8%       0       2
+invoice_date       100.0%       0       0
+supplier_name       97.9%       0       1
+customer_name       97.9%       0       1
+carrier_name        97.9%       0       1
+subtotal           100.0%       0       0
+tax                100.0%       0       0
+shipping           100.0%       0       0
+discount           100.0%       0       0
+total              100.0%       0       0
+currency           100.0%       0       0
+
+Overall field accuracy: 522/528 = 98.9%
+Line items fully correct: 48/48
+
+Accuracy by format:
+  csv            100.0%   (55/55 fields, avg 1.5s/doc)
+  digital_pdf    100.0%   (220/220 fields, avg 3.0s/doc)
+  image_jpg       97.0%   (32/33 fields, avg 3.4s/doc)
+  image_png       97.0%   (32/33 fields, avg 5.0s/doc)
+  image_tiff      95.5%   (21/22 fields, avg 4.3s/doc)
+  scanned_pdf     96.6%   (85/88 fields, avg 9.7s/doc)
+  xlsx           100.0%   (77/77 fields, avg 3.6s/doc)
+
+Manual-review flagging: TP=22 FP=4 FN=0 TN=22  precision=0.85 recall=1.00
+
+Time/doc: avg 4.24s  median 3.09s  p95 13.50s  max 17.79s
+
+Mistakes:
+inv_017_image_png.png | invoice_number: predicted=None truth='SI913373'
+inv_020_image_jpg.jpg | invoice_number: predicted='S1535673' truth='SI535673'
+inv_025_scanned_pdf.pdf | supplier_name: predicted=None truth='Oakridge Stationers'
+inv_025_scanned_pdf.pdf | customer_name: predicted=None truth='Kevin OBrien'
+inv_025_scanned_pdf.pdf | carrier_name: predicted=None truth='FedEx Freight'
+inv_040_image_tiff.tiff | invoice_number: predicted=None truth='SI231250'

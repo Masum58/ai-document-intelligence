@@ -1,0 +1,101 @@
+inv_001_image_png.png      needs_review  4.59s  methods=['ocr']  ocr_conf=85.9
+      - missing field: invoice_number
+inv_002_scanned_pdf.pdf    needs_review  12.52s  methods=['ocr']  ocr_conf=95.2
+      - missing field: customer_name
+inv_003_scanned_pdf.pdf    needs_review  5.55s  methods=['ocr']  ocr_conf=61.7
+      - shipping 31.43 not found in document text
+      - line 1 description 'Ergonomic Office Chair' not found in document text
+      - line 2 amount 64.98 not found in document text
+      - line 3 description 'Laser Printer Toner' not found in document text
+      - line 3 amount 187.36 not found in document text
+      - line 4 description 'Whiteboard Large' not found in document text
+      - line 4 amount 911.43 not found in document text
+      - line 5 description 'USB-C Docking Station' not found in document text
+      - line 5 amount 358.14 not found in document text
+      - line 7 description 'Noise Cancelling Headset' not found in document text
+      - line 8 description 'Filing Cabinet' not found in document text
+      - line 8 amount 1303.82 not found in document text
+inv_004_digital_pdf.pdf    ok            2.3s  methods=['text']  ocr_conf=None
+inv_005_scanned_pdf.pdf    ok            7.05s  methods=['ocr']  ocr_conf=95.3
+inv_006_digital_pdf.pdf    ok            1.69s  methods=['text']  ocr_conf=None
+inv_007_image_png.png      ok            4.03s  methods=['ocr']  ocr_conf=88.2
+inv_008_xlsx.xlsx          ok            1.06s  methods=['spreadsheet']  ocr_conf=None
+inv_009_digital_pdf.pdf    ok            2.2s  methods=['text']  ocr_conf=None
+inv_010_digital_pdf.pdf    ok            1.35s  methods=['text']  ocr_conf=None
+inv_011_image_tiff.tiff    ok            5.91s  methods=['ocr']  ocr_conf=90.8
+inv_012_digital_pdf.pdf    needs_review  1.2s  methods=['text']  ocr_conf=None
+      - total mismatch: subtotal 1869.63 + tax 0 + shipping 0 - discount 186.96 = 1682.67, but total = 1704.13
+inv_013_csv.csv            needs_review  1.56s  methods=['spreadsheet']  ocr_conf=None
+      - missing field: customer_name
+inv_014_scanned_pdf.pdf    needs_review  12.62s  methods=['ocr']  ocr_conf=95.5
+      - missing field: total
+inv_015_digital_pdf.pdf    needs_review  1.44s  methods=['text']  ocr_conf=None
+      - missing field: total
+inv_016_image_jpg.jpg      needs_review  2.54s  methods=['ocr']  ocr_conf=86.8
+      - missing field: customer_name
+inv_017_image_png.png      needs_review  5.65s  methods=['ocr']  ocr_conf=92.0
+      - invoice_number 'SI913373' could not be verified in OCR text (read from image) - check against the original
+inv_018_xlsx.xlsx          ok            1.02s  methods=['spreadsheet']  ocr_conf=None
+inv_019_digital_pdf.pdf    needs_review  1.98s  methods=['text']  ocr_conf=None
+      - missing field: invoice_number
+inv_020_image_jpg.jpg      needs_review  3.02s  methods=['ocr']  ocr_conf=91.2
+      - missing field: customer_name
+inv_021_csv.csv            ok            2.18s  methods=['spreadsheet']  ocr_conf=None
+inv_022_image_jpg.jpg      ok            2.42s  methods=['ocr']  ocr_conf=88.5
+inv_023_xlsx.xlsx          needs_review  1.22s  methods=['spreadsheet']  ocr_conf=None
+      - missing field: total
+inv_024_scanned_pdf.pdf    ok            5.81s  methods=['ocr']  ocr_conf=92.7
+inv_025_scanned_pdf.pdf    needs_review  8.75s  methods=['ocr']  ocr_conf=61.0
+      - line 1 amount 150.96 not found in document text
+      - line 3 amount 88.86 not found in document text
+      - line 4 description 'Noise Cancelling Headset' not found in document text
+      - line 6 amount 103.3 not found in document text
+      - line 7 description 'Wireless Mouse' not found in document text
+      - line 8 description 'Mechanical Keyboard' not found in document text
+      - line 9 description 'Filing Cabinet' not found in document text
+      - line 10 description 'Whiteboard Large' not found in document text
+      - line 11 description 'Ergonomic Office Chair' not found in document text
+      - line 12 description 'Webcam HD' not found in document text
+      - line 12 amount 317.56 not found in document text
+      - supplier_name 'Oakridge Stationers' could not be verified in OCR text (read from image) - check against the original
+      - customer_name 'Kevin OBrien' could not be verified in OCR text (read from image) - check against the original
+      - carrier_name 'FedEx Freight' could not be verified in OCR text (read from image) - check against the original
+inv_026_scanned_pdf.pdf    needs_review  6.15s  methods=['ocr']  ocr_conf=95.1
+      - missing field: total
+inv_027_csv.csv            ok            2.12s  methods=['spreadsheet']  ocr_conf=None
+inv_028_csv.csv            ok            0.85s  methods=['spreadsheet']  ocr_conf=None
+inv_029_digital_pdf.pdf    needs_review  2.7s  methods=['text']  ocr_conf=None
+      - missing field: total
+inv_030_digital_pdf.pdf    needs_review  1.29s  methods=['text']  ocr_conf=None
+      - missing field: invoice_number
+inv_031_digital_pdf.pdf    needs_review  1.26s  methods=['text']  ocr_conf=None
+      - missing field: invoice_number
+inv_032_xlsx.xlsx          needs_review  0.92s  methods=['spreadsheet']  ocr_conf=None
+      - missing field: invoice_number
+inv_033_digital_pdf.pdf    ok            2.62s  methods=['text']  ocr_conf=None
+inv_034_xlsx.xlsx          ok            1.51s  methods=['spreadsheet']  ocr_conf=None
+inv_035_csv.csv            needs_review  1.39s  methods=['spreadsheet']  ocr_conf=None
+      - missing field: invoice_number
+inv_036_digital_pdf.pdf    needs_review  1.37s  methods=['text']  ocr_conf=None
+      - missing field: customer_name
+inv_037_scanned_pdf.pdf    needs_review  13.32s  methods=['ocr']  ocr_conf=94.6
+      - total mismatch: subtotal 7953.49 + tax 397.67 + shipping 20.61 - discount 0 = 8371.77, but total = 8357.3
+inv_038_xlsx.xlsx          ok            1.17s  methods=['spreadsheet']  ocr_conf=None
+  attempt 1 failed: Server disconnected without sending a response.
+inv_039_digital_pdf.pdf    needs_review  1028.1s  methods=['text']  ocr_conf=None
+      - total mismatch: subtotal 726.23 + tax 0 + shipping 17.63 - discount 72.62 = 671.24, but total = 608.66
+inv_040_image_tiff.tiff    needs_review  3.97s  methods=['ocr']  ocr_conf=92.2
+      - invoice_number 'SI231250' could not be verified in OCR text (read from image) - check against the original
+inv_041_digital_pdf.pdf    needs_review  1.63s  methods=['text']  ocr_conf=None
+      - missing field: customer_name
+inv_042_digital_pdf.pdf    ok            1.52s  methods=['text']  ocr_conf=None
+inv_043_digital_pdf.pdf    needs_review  2.21s  methods=['text']  ocr_conf=None
+      - missing field: total
+inv_044_digital_pdf.pdf    ok            2.35s  methods=['text']  ocr_conf=None
+inv_045_digital_pdf.pdf    needs_review  2.42s  methods=['text']  ocr_conf=None
+      - missing field: customer_name
+inv_046_digital_pdf.pdf    ok            1.66s  methods=['text']  ocr_conf=None
+inv_047_digital_pdf.pdf    ok            1.72s  methods=['text']  ocr_conf=None
+inv_048_xlsx.xlsx          ok            2.15s  methods=['spreadsheet']  ocr_conf=None
+
+Summary: {'ok': 22, 'needs_review': 26, 'failed': 0}
