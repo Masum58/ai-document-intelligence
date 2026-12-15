@@ -19,10 +19,16 @@ export function UploadDropzone({ onUploaded }: UploadDropzoneProps) {
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   const addFiles = (incoming: FileList | null) => {
-    if (!incoming) return;
+    if (!incoming || incoming.length === 0) return;
+    // Snapshot live FileList synchronously before input.value = "" clears it
+    const picked = Array.from(incoming);
     setError(null);
     setSuccessMsg(null);
-    setFiles((prev) => [...prev, ...Array.from(incoming)]);
+    setFiles((prev) => {
+      const existing = new Set(prev.map((f) => `${f.name}:${f.size}:${f.lastModified}`));
+      const next = picked.filter((f) => !existing.has(`${f.name}:${f.size}:${f.lastModified}`));
+      return [...prev, ...next];
+    });
   };
 
   const handleUpload = async () => {
