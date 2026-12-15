@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   X,
   Save,
@@ -11,6 +11,8 @@ import {
   Trash2,
   History,
   Download,
+  Table,
+  FileText,
 } from "lucide-react";
 import {
   DocumentDetail,
@@ -28,6 +30,52 @@ interface DocumentInspectorProps {
   onUpdated: () => void;
 }
 
+interface ParsedSheet {
+  name: string;
+  rows: string[][];
+}
+
+function parseCsvLine(line: string): string[] {
+  const result: string[] = [];
+  let cur = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === "," && !inQuotes) {
+      result.push(cur);
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  result.push(cur);
+  return result;
+}
+
+function parseSpreadsheetSections(rawText: string): ParsedSheet[] {
+  const sections: ParsedSheet[] = [];
+  let current: ParsedSheet = { name: "Sheet 1", rows: [] };
+  for (const line of rawText.split(/\r?\n/)) {
+    const sheetMatch = line.match(/^---\s*(?:SHEET\s+(.+?)|CSV)\s*---$/);
+    if (sheetMatch) {
+      if (current.rows.length > 0) sections.push(current);
+      current = { name: sheetMatch[1] || "CSV Data", rows: [] };
+      continue;
+    }
+    if (!line.trim()) continue;
+    current.rows.push(parseCsvLine(line));
+  }
+  if (current.rows.length > 0) sections.push(current);
+  return sections;
+}
+
 export function DocumentInspector({
   documentId,
   onClose,
@@ -35,6 +83,8 @@ export function DocumentInspector({
 }: DocumentInspectorProps) {
   const [detail, setDetail] = useState<DocumentDetail | null>(null);
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [sheetIdx, setSheetIdx] = useState(0);
+  const [showRawText, setShowRawText] = useState(false);
   const [form, setForm] = useState<Partial<InvoiceRecord>>({});
   const [lineItems, setLineItems] = useState<LineItem[]>([]);
   const [saving, setSaving] = useState(false);
@@ -58,6 +108,13 @@ export function DocumentInspector({
   useEffect(() => {
     loadDetail();
   }, [loadDetail]);
+
+  const parsedSheets = useMemo(() => {
+    if (!detail?.raw_text) return [];
+    const ext = detail.file_type.toLowerCase();
+    if (!["csv", "xlsx", "xls"].includes(ext)) return [];
+    return parseSpreadsheetSections(detail.raw_text);
+  }, [detail]);
 
   const selectInvoice = (idx: number) => {
     if (!detail) return;
@@ -123,8 +180,16 @@ export function DocumentInspector({
 
   const fileUrl = getDocumentFileUrl(documentId);
   const currentInvoice = detail?.invoices[selectedIdx];
-  const isImage = detail && ["png", "jpg", "jpeg"].includes(detail.file_type.toLowerCase());
-  const isPdf = detail && detail.file_type.toLowerCase() === "pdf";
+  const ext = detail?.file_type.toLowerCase() || "";
+  const isImage = ["png", "jpg", "jpeg"].includes(ext);
+  const isPdf = ext === "pdf";
+  const isSheet = ["csv", "xlsx", "xls"].includes(ext);
+  const activeSheet = parsedSheets[Math.min(sheetIdx, Math.max(0, parsedSheets.length - 1))];
+  const allMissing =
+    currentInvoice &&
+    !currentInvoice.invoice_number &&
+    !currentInvoice.supplier_name &&
+    currentInvoice.total === null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
@@ -136,9 +201,9 @@ export function DocumentInspector({
             </h2>
             {detail && (
               <p className="text-xs text-slate-500">
-                Status: <strong className="uppercase">{detail.status}</strong> • Pages:{" "}
+                Status: <strong className="uppercase">{detail.status}</strong> • Pages/Sheets:{" "}
                 {detail.pages_total} • Invoices: {detail.invoices.length}
-                {detail.ocr_confidence !== null && ` • OCR: ${detail.ocr_confidence}%`}
+                {detail.ocr_confidence !== null && ` • OCR Conf: ${detail.ocr_confidence}%`}
               </p>
             )}
           </div>
@@ -176,11 +241,31 @@ export function DocumentInspector({
           </div>
         ) : (
           <div className="grid flex-1 grid-cols-1 overflow-hidden lg:grid-cols-2">
-            {/* Left: Original Document Preview + Extracted Raw Text */}
+            {/* Left: Original Document / Spreadsheet Table Preview */}
             <div className="flex flex-col overflow-y-auto border-b border-slate-200 bg-slate-50 p-4 lg:border-b-0 lg:border-r">
-              <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                Source Document Preview
-              </h3>
+              <div className="mb-2 flex items-center justify-between">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Source Document Preview
+                </h3>
+                {detail.raw_text && isSheet && (
+                  <button
+                    type="button"
+                    onClick={() => setShowRawText((v) => !v)}
+                    className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100"
+                  >
+                    {showRawText ? (
+                      <>
+                        <Table className="h-3 w-3" /> Table View
+                      </>
+                    ) : (
+                      <>
+                        <FileText className="h-3 w-3" /> Raw Text
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+
               {isPdf ? (
                 <iframe
                   src={fileUrl}
@@ -193,6 +278,54 @@ export function DocumentInspector({
                   alt={detail.filename}
                   className="max-h-[52vh] w-full rounded-lg border border-slate-200 bg-white object-contain"
                 />
+              ) : isSheet && parsedSheets.length > 0 && !showRawText ? (
+                <div className="space-y-2">
+                  {parsedSheets.length > 1 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {parsedSheets.map((s, i) => (
+                        <button
+                          key={s.name}
+                          type="button"
+                          onClick={() => setSheetIdx(i)}
+                          className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
+                            i === sheetIdx
+                              ? "border-indigo-600 bg-indigo-50 text-indigo-700"
+                              : "border-slate-200 bg-white text-slate-600"
+                          }`}
+                        >
+                          {s.name} ({s.rows.length})
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {activeSheet && (
+                    <div className="max-h-[62vh] overflow-auto rounded-lg border border-slate-200 bg-white">
+                      <table className="w-full border-collapse text-left text-xs">
+                        <tbody>
+                          {activeSheet.rows.slice(0, 80).map((row, rIdx) => (
+                            <tr
+                              key={rIdx}
+                              className={
+                                rIdx === 0
+                                  ? "bg-slate-100 font-semibold text-slate-800"
+                                  : "border-t border-slate-100 hover:bg-slate-50"
+                              }
+                            >
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className="border-r border-slate-100 px-2.5 py-1.5 whitespace-nowrap"
+                                >
+                                  {cell || <span className="text-slate-300">—</span>}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
               ) : (
                 <div className="rounded-lg border border-slate-200 bg-white p-4 text-xs text-slate-600">
                   Inline preview unavailable for `.{detail.file_type}`. Use{" "}
@@ -200,7 +333,7 @@ export function DocumentInspector({
                 </div>
               )}
 
-              {detail.raw_text && (
+              {detail.raw_text && (!isSheet || showRawText) && (
                 <div className="mt-4">
                   <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Extracted / OCR Source Text
@@ -217,6 +350,12 @@ export function DocumentInspector({
               {detail.error_message && (
                 <div className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
                   <strong>Processing Error:</strong> {detail.error_message}
+                </div>
+              )}
+
+              {allMissing && (
+                <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                  <strong>No Invoice Fields Found:</strong> AI did not invent values because this file does not appear to contain standard invoice fields (check the left preview). If it is an invoice, enter the values below and save; otherwise you can delete it.
                 </div>
               )}
 

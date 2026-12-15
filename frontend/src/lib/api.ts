@@ -67,8 +67,22 @@ export interface DocumentSummary {
   error_message: string | null;
   processing_seconds: number | null;
   invoice_count: number;
+  primary_invoice_number: string | null;
+  primary_supplier: string | null;
+  primary_total: number | null;
+  primary_currency: string | null;
+  top_issue: string | null;
   created_at: string;
   updated_at: string;
+}
+
+export interface StatusCounts {
+  all: number;
+  completed: number;
+  needs_review: number;
+  processing: number;
+  queued: number;
+  failed: number;
 }
 
 export interface DocumentDetail extends DocumentSummary {
@@ -101,6 +115,9 @@ export interface CrossVerifyResult {
   id?: string;
   source_invoice_id: string;
   target_invoice_id: string | null;
+  source_filename?: string | null;
+  target_filename?: string | null;
+  supplier_name?: string | null;
   invoice_number?: string | null;
   verification_type?: string;
   match_status: "matched" | "mismatch" | "missing_in_target" | "missing_in_source";
@@ -166,11 +183,13 @@ export async function listDocuments(params: {
   status?: string;
   file_type?: string;
   supplier?: string;
+  date_from?: string;
+  date_to?: string;
   min_total?: string;
   max_total?: string;
   limit?: number;
   offset?: number;
-}): Promise<{ total: number; items: DocumentSummary[] }> {
+}): Promise<{ total: number; status_counts?: StatusCounts; items: DocumentSummary[] }> {
   const sp = new URLSearchParams();
   Object.entries(params).forEach(([k, v]) => {
     if (v !== undefined && v !== "") sp.set(k, String(v));
@@ -196,7 +215,21 @@ export async function deleteDocument(id: string): Promise<{ deleted: string }> {
 
 export async function updateInvoice(
   invoiceId: string,
-  payload: Partial<Omit<InvoiceRecord, "id" | "document_id" | "issues" | "validation_status" | "is_duplicate" | "duplicate_of_id" | "is_verified_manually" | "source_method" | "page_start" | "page_end">>
+  payload: Partial<
+    Omit<
+      InvoiceRecord,
+      | "id"
+      | "document_id"
+      | "issues"
+      | "validation_status"
+      | "is_duplicate"
+      | "duplicate_of_id"
+      | "is_verified_manually"
+      | "source_method"
+      | "page_start"
+      | "page_end"
+    >
+  >
 ): Promise<InvoiceRecord> {
   return apiFetch(`/api/v1/invoices/${invoiceId}`, {
     method: "PATCH",

@@ -77,6 +77,11 @@ class DocumentSummaryOut(BaseModel):
     error_message: Optional[str] = None
     processing_seconds: Optional[float] = None
     invoice_count: int = 0
+    primary_invoice_number: Optional[str] = None
+    primary_supplier: Optional[str] = None
+    primary_total: Optional[float] = None
+    primary_currency: Optional[str] = None
+    top_issue: Optional[str] = None
     created_at: dt.datetime
     updated_at: dt.datetime
 

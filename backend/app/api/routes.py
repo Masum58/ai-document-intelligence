@@ -51,7 +51,12 @@ def _to_dec(val) -> Optional[Decimal]:
     return Decimal(str(val)) if val is not None else None
 
 
-def _doc_summary_dict(doc: Document, inv_count: int) -> DocumentSummaryOut:
+def _doc_summary_dict(
+    doc: Document,
+    inv_count: int,
+    primary_inv: Optional[Invoice] = None,
+    top_issue: Optional[str] = None,
+) -> DocumentSummaryOut:
     return DocumentSummaryOut(
         id=doc.id,
         filename=doc.filename,
@@ -64,6 +69,15 @@ def _doc_summary_dict(doc: Document, inv_count: int) -> DocumentSummaryOut:
         error_message=doc.error_message,
         processing_seconds=doc.processing_seconds,
         invoice_count=inv_count,
+        primary_invoice_number=primary_inv.invoice_number if primary_inv else None,
+        primary_supplier=primary_inv.supplier_name if primary_inv else None,
+        primary_total=(
+            float(primary_inv.total)
+            if primary_inv and primary_inv.total is not None
+            else None
+        ),
+        primary_currency=primary_inv.currency if primary_inv else None,
+        top_issue=top_issue or doc.error_message,
         created_at=doc.created_at,
         updated_at=doc.updated_at,
     )
@@ -182,6 +196,8 @@ def list_documents(
 
     doc_ids = [d.id for d in docs]
     counts = {}
+    primary_invs = {}
+    top_issues = {}
     if doc_ids:
         rows = (
             db.query(Invoice.document_id, func.count(Invoice.id))
@@ -191,11 +207,55 @@ def list_documents(
         )
         counts = {doc_id: cnt for doc_id, cnt in rows}
 
+        inv_rows = (
+            db.query(Invoice)
+            .filter(Invoice.document_id.in_(doc_ids))
+            .order_by(Invoice.page_start.asc(), Invoice.created_at.asc())
+            .all()
+        )
+        for inv_row in inv_rows:
+            if inv_row.document_id not in primary_invs:
+                primary_invs[inv_row.document_id] = inv_row
+
+        issue_rows = (
+            db.query(ValidationIssue)
+            .filter(
+                ValidationIssue.document_id.in_(doc_ids),
+                ValidationIssue.severity == "error",
+            )
+            .order_by(ValidationIssue.created_at.asc())
+            .all()
+        )
+        for iss in issue_rows:
+            if iss.document_id not in top_issues:
+                top_issues[iss.document_id] = iss.message
+
+    status_rows = db.query(Document.status, func.count(Document.id)).group_by(Document.status).all()
+    status_counts = {
+        "all": sum(c for _, c in status_rows),
+        "completed": 0,
+        "needs_review": 0,
+        "processing": 0,
+        "queued": 0,
+        "failed": 0,
+    }
+    for st, cnt in status_rows:
+        status_counts[st] = cnt
+
     return {
         "total": total,
         "limit": limit,
         "offset": offset,
-        "items": [_doc_summary_dict(d, counts.get(d.id, 0)) for d in docs],
+        "status_counts": status_counts,
+        "items": [
+            _doc_summary_dict(
+                d,
+                counts.get(d.id, 0),
+                primary_invs.get(d.id),
+                top_issues.get(d.id),
+            )
+            for d in docs
+        ],
     }
 
 
@@ -547,6 +607,29 @@ def list_cross_verifications(
     if match_status:
         query = query.filter(CrossVerification.match_status == match_status)
     rows = query.order_by(CrossVerification.created_at.desc()).limit(limit).all()
+    inv_ids = {
+        iid
+        for r in rows
+        for iid in (r.source_invoice_id, r.target_invoice_id)
+        if iid is not None
+    }
+    inv_meta = {}
+    if inv_ids:
+        joined = (
+            db.query(Invoice, Document.filename)
+            .join(Document, Invoice.document_id == Document.id)
+            .filter(Invoice.id.in_(inv_ids))
+            .all()
+        )
+        inv_meta = {
+            inv.id: {
+                "filename": fname,
+                "invoice_number": inv.invoice_number,
+                "supplier_name": inv.supplier_name,
+            }
+            for inv, fname in joined
+        }
+
     return {
         "count": len(rows),
         "items": [
@@ -554,6 +637,27 @@ def list_cross_verifications(
                 "id": str(r.id),
                 "source_invoice_id": str(r.source_invoice_id),
                 "target_invoice_id": str(r.target_invoice_id) if r.target_invoice_id else None,
+                "source_filename": (
+                    inv_meta.get(r.source_invoice_id, {}).get("filename")
+                    if r.match_status != "missing_in_source"
+                    else None
+                ),
+                "target_filename": (
+                    inv_meta.get(r.target_invoice_id, {}).get("filename")
+                    if r.target_invoice_id
+                    else (
+                        inv_meta.get(r.source_invoice_id, {}).get("filename")
+                        if r.match_status == "missing_in_source"
+                        else None
+                    )
+                ),
+                "invoice_number": inv_meta.get(r.source_invoice_id, {}).get("invoice_number")
+                or (
+                    inv_meta.get(r.target_invoice_id, {}).get("invoice_number")
+                    if r.target_invoice_id
+                    else None
+                ),
+                "supplier_name": inv_meta.get(r.source_invoice_id, {}).get("supplier_name"),
                 "verification_type": r.verification_type,
                 "match_status": r.match_status,
                 "discrepancies": (r.discrepancies or {}).get("mismatches", []),

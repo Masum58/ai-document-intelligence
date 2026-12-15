@@ -21,4 +21,4 @@ tests/test_processing_and_ocr.py::test_load_xlsx_skips_empty_sheet_and_csv_delim
 tests/test_processing_and_ocr.py::test_tabular_ledger_parser PASSED      [ 93%]
 tests/test_processing_and_ocr.py::test_failure_scenarios PASSED          [100%]
 
-============================== 15 passed in 5.54s ==============================
+============================== 15 passed in 5.59s ==============================

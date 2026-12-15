@@ -111,6 +111,10 @@ def run_cross_verification(
 
     sources = src_q.all()
     targets = tgt_q.all()
+    doc_names = {
+        d.id: d.filename
+        for d in db.query(Document).all()
+    }
 
     # For pdf_pdf without explicit disjoint sets, avoid matching an invoice with itself
     used_targets = set()
@@ -138,6 +142,9 @@ def run_cross_verification(
                 {
                     "source_invoice_id": str(src.id),
                     "target_invoice_id": str(match.id),
+                    "source_filename": doc_names.get(src.document_id),
+                    "target_filename": doc_names.get(match.document_id),
+                    "supplier_name": src.supplier_name or match.supplier_name,
                     "invoice_number": src.invoice_number or match.invoice_number,
                     "match_status": match_status,
                     "discrepancies": discrepancies["mismatches"],
@@ -159,6 +166,9 @@ def run_cross_verification(
                 {
                     "source_invoice_id": str(src.id),
                     "target_invoice_id": None,
+                    "source_filename": doc_names.get(src.document_id),
+                    "target_filename": None,
+                    "supplier_name": src.supplier_name,
                     "invoice_number": src.invoice_number,
                     "match_status": "missing_in_target",
                     "discrepancies": [{"reason": "No counterpart found in target set"}],
@@ -181,6 +191,9 @@ def run_cross_verification(
                     {
                         "source_invoice_id": str(tgt.id),
                         "target_invoice_id": None,
+                        "source_filename": None,
+                        "target_filename": doc_names.get(tgt.document_id),
+                        "supplier_name": tgt.supplier_name,
                         "invoice_number": tgt.invoice_number,
                         "match_status": "missing_in_source",
                         "discrepancies": [{"reason": "Present in spreadsheet, missing in PDFs"}],
