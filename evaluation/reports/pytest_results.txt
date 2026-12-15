@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+tests/test_api.py::test_upload_security_validation_and_dispatch PASSED   [  6%]
+tests/test_api.py::test_api_key_auth_enforcement PASSED                  [ 13%]
+tests/test_api.py::test_search_manual_correction_reprocess_and_delete PASSED [ 20%]
+tests/test_dedup_and_cross_verify.py::test_duplicate_detection_separates_invoices_from_ledgers PASSED [ 26%]
+tests/test_dedup_and_cross_verify.py::test_cross_verification_pdf_excel_and_pdf_pdf PASSED [ 33%]
+tests/test_extraction_and_validation.py::test_validation_rules PASSED    [ 40%]
+tests/test_extraction_and_validation.py::test_grounding_strict_and_ocr_modes PASSED [ 46%]
+tests/test_extraction_and_validation.py::test_process_document_mocked_llm PASSED [ 53%]
+tests/test_extraction_and_validation.py::test_multipage_pdf_segmentation_and_large_mapreduce PASSED [ 60%]
+tests/test_processing_and_ocr.py::test_load_digital_pdf PASSED           [ 66%]
+tests/test_processing_and_ocr.py::test_load_scanned_pdf_triggers_ocr PASSED [ 73%]
+tests/test_processing_and_ocr.py::test_load_image_and_multipage_tiff PASSED [ 80%]
+tests/test_processing_and_ocr.py::test_load_xlsx_skips_empty_sheet_and_csv_delimiter PASSED [ 86%]
+tests/test_processing_and_ocr.py::test_tabular_ledger_parser PASSED      [ 93%]
+tests/test_processing_and_ocr.py::test_failure_scenarios PASSED          [100%]
+
+============================== 15 passed in 5.54s ==============================

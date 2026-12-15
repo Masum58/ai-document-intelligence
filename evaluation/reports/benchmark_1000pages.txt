@@ -1,0 +1,2 @@
+[1000-Page Digital PDF] pages=1000 segments_detected=250/250 time=0.118s throughput=8496.3 pages/s peak_rss=129.77 MB
+[20-Page Scanned OCR PDF (4 threads)] pages=20 avg_ocr_conf=64.6 time=42.12s throughput=0.47 pages/s peak_rss=592.82 MB

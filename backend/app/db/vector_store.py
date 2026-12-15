@@ -23,7 +23,9 @@ _embed_client: Optional[genai.Client] = None
 def get_qdrant() -> QdrantClient:
     global _qdrant_client
     if _qdrant_client is None:
-        _qdrant_client = QdrantClient(url=settings.qdrant_url, timeout=10)
+        _qdrant_client = QdrantClient(
+            url=settings.qdrant_url, timeout=10, check_compatibility=False
+        )
     return _qdrant_client
 
 

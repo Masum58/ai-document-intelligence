@@ -264,7 +264,21 @@ def download_document_file(document_id: uuid.UUID, db: Session = Depends(get_db)
     doc = db.query(Document).filter(Document.id == document_id).first()
     if not doc or not os.path.exists(doc.storage_path):
         raise HTTPException(status_code=404, detail="Document file not found")
-    return FileResponse(path=doc.storage_path, filename=doc.filename)
+    media_map = {
+        "pdf": "application/pdf",
+        "png": "image/png",
+        "jpg": "image/jpeg",
+        "jpeg": "image/jpeg",
+        "tif": "image/tiff",
+        "tiff": "image/tiff",
+        "csv": "text/csv",
+    }
+    return FileResponse(
+        path=doc.storage_path,
+        filename=doc.filename,
+        media_type=media_map.get(doc.file_type.lower(), "application/octet-stream"),
+        content_disposition_type="inline",
+    )
 
 
 @router.delete("/documents/{document_id}", status_code=status.HTTP_200_OK)
