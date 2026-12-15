@@ -15,13 +15,13 @@ pydantic>=2.8.0
 python-dotenv>=1.0.1
 rapidfuzz>=3.9.0
 
-# Backend API, DB & Background Workers (for Task 4 & 5)
+# Backend API, Relational DB, Vector DB & Background Workers
 fastapi>=0.115.0
 uvicorn[standard]>=0.32.0
 python-multipart>=0.0.12
 sqlalchemy>=2.0.35
 psycopg[binary]>=3.2.0
-pgvector>=0.3.5
+qdrant-client>=1.12.0
 celery>=5.4.0
 redis>=5.1.0
 

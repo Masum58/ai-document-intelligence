@@ -16,10 +16,20 @@ def _words(s):
 
 def _numbers_in(text):
     found = set()
-    for pat in (r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", r"\d+(?:\.\d+)?"):
+    for pat in (
+        r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?",
+        r"-?\d{1,3}(?:\.\d{3})+,\d+",
+        r"-?\d+(?:\.\d+)?",
+    ):
         for m in re.findall(pat, text):
             try:
-                found.add(Decimal(m.replace(",", "")))
+                if "," in m and "." in m and m.rfind(",") > m.rfind("."):
+                    val = m.replace(".", "").replace(",", ".")
+                else:
+                    val = m.replace(",", "")
+                d = Decimal(val)
+                found.add(d)
+                found.add(abs(d))
             except InvalidOperation:
                 pass
     return found

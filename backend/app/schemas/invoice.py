@@ -9,6 +9,10 @@ class LineItem(BaseModel):
     amount: Optional[float] = None
 
 
+class LineItemsBatch(BaseModel):
+    line_items: List[LineItem] = Field(default_factory=list)
+
+
 class Invoice(BaseModel):
     invoice_number: Optional[str] = None
     invoice_date: Optional[str] = None  # YYYY-MM-DD
